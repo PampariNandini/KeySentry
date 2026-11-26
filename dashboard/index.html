@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KeySentry | SOC Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <h2>🛡 KeySentry</h2>
+        <p>Security Operations</p>
+
+        <nav>
+            <a class="active" href="/dashboard">Dashboard</a>
+            <a href="#alerts">Security Alerts</a>
+            <a href="#apiKeys">API Key Management</a>
+            <a href="#events">API Activity</a>
+        </nav>
+    </aside>
+
+    <main class="main">
+        <header>
+            <div>
+                <h1>Security Dashboard</h1>
+                <p>Real-Time API Key Threat Monitoring</p>
+            </div>
+            <span class="online">● SYSTEM ONLINE</span>
+        </header>
+
+        <section class="stats">
+            <div class="card">
+                <p>Total API Events</p>
+                <h2 id="totalEvents">Loading...</h2>
+            </div>
+
+            <div class="card">
+                <p>Total Security Alerts</p>
+                <h2 id="totalAlerts">Loading...</h2>
+            </div>
+
+            <div class="card critical">
+                <p>Critical Alerts</p>
+                <h2 id="criticalAlerts">Loading...</h2>
+            </div>
+
+            <div class="card">
+                <p>Investigating</p>
+                <h2 id="investigatingAlerts">Loading...</h2>
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2>API Key Risk Assessment</h2>
+            <input
+                type="text"
+                id="apiKeyInput"
+                placeholder="Enter API Key ID"
+            >
+            <button onclick="checkRisk()">Check Risk</button>
+            <div id="riskResult"></div>
+        </section>
+        <section class="panel" id="apiKeys">
+    <h2>API Key Management</h2>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>API Key ID</th>
+                    <th>Owner</th>
+                    <th>Environment</th>
+                    <th>Status</th>
+                    <th>Expiry Date</th>
+                    <th>Last Rotated</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody id="apiKeysTable">
+    <tr>
+        <td colspan="7">Loading API keys...</td>
+    </tr>
+</tbody>
+        </table>
+    </div>
+</section>
+
+        <section class="panel" id="alerts">
+            <h2>Recent Security Alerts</h2>
+            <div class="table-container">
+                <table>
+                    <thead>
+    <tr>
+        <th>API Key</th>
+        <th>Alert Type</th>
+        <th>Risk Score</th>
+        <th>Severity</th>
+        <th>Status</th>
+        <th>Actions</th>
+    </tr>
+</thead>
+                    <tbody id="alertsTable">
+                        <tr>
+                            <td colspan="6">Loading alerts...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="panel" id="events">
+            <h2>Recent API Activity</h2>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>API Key</th>
+                            <th>Source IP</th>
+                            <th>Endpoint</th>
+                            <th>Method</th>
+                            <th>Status Code</th>
+                        </tr>
+                    </thead>
+                    <tbody id="eventsTable">
+                        <tr>
+                            <td colspan="5">Loading events...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <footer>KeySentry | API Security Monitoring System</footer>
+    </main>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
