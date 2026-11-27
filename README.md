@@ -204,3 +204,9 @@ For complete request and response details, open the interactive Swagger document
 KeySentry currently provides API event monitoring, rule-based threat detection, risk scoring, API key lifecycle monitoring, alert management, and real-time dashboard notifications.
 
 This is an educational cybersecurity project and is not yet integrated with real external API credential providers.
+
+## Dashboard Screenshots
+
+### KeySentry Security Dashboard
+
+![KeySentry Dashboard](screenshots/dashboard-overview.png)
